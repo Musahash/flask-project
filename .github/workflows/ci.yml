@@ -1,0 +1,33 @@
+name: ParkPermit CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run security and application tests
+        env:
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          PLATE_KEY: ${{ secrets.PLATE_KEY }}
+        run: |
+          test -n "$SECRET_KEY"
+          test -n "$PLATE_KEY"
+          python -m pytest -v
