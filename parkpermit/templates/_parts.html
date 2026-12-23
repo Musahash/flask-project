@@ -1,0 +1,10 @@
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro field(f) %}
+<div class="field">
+  {{ f.label }} {{ f() }}
+  {% for error in f.errors %}<span class="bad">{{ error }}</span>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro state(s) %}<span class="state {{ s|lower }}">{{ s }}</span>{% endmacro %}

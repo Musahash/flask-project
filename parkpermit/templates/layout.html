@@ -1,0 +1,26 @@
+{% from "_parts.html" import token with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ heading }} | ParkPermit</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='park.css') }}">
+</head>
+<body>
+{% if config.WEAK %}<div class="weak">DEMO: the "{{ config.WEAK }}" defence is OFF</div>{% endif %}
+<div class="bar">
+  <a class="logo" href="{{ url_for('pages.my_permits') }}"><b>P</b> ParkPermit</a>
+  {% if g.person %}
+  <a href="{{ url_for('pages.my_permits') }}">My permits</a>
+  {% if g.person.role == 'officer' %}<a href="{{ url_for('pages.officer_queue') }}">All requests</a>{% endif %}
+  <form method="post" action="{{ url_for('pages.sign_out') }}">{{ token() }}<button>Sign out</button></form>
+  {% endif %}
+</div>
+<section>
+  <h1>{{ heading }}</h1>
+  {% for text in get_flashed_messages() %}<p class="note">{{ text }}</p>{% endfor %}
+  {% block body %}{% endblock %}
+</section>
+</body>
+</html>

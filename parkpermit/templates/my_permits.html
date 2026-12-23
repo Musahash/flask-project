@@ -1,0 +1,14 @@
+{% extends "layout.html" %}{% from "_parts.html" import state %}
+{% set heading = "My permits" %}
+{% block body %}
+<p><a class="go" href="{{ url_for('pages.new_permit') }}">Request a permit</a></p>
+{% if permits %}
+<table>
+  <tr><th>Car</th><th>Plate</th><th>Zone</th><th>Status</th><th></th></tr>
+  {% for p in permits %}
+  <tr><td>{{ p.car }}</td><td>{{ p.plate }}</td><td>{{ p.zone }}</td><td>{{ state(p.state) }}</td>
+      <td><a href="{{ url_for('pages.show_permit', permit_id=p.id) }}">Open</a></td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>You have no permits yet.</p>{% endif %}
+{% endblock %}

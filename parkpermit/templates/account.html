@@ -1,0 +1,10 @@
+{% extends "layout.html" %}{% from "_parts.html" import field, token with context %}
+{% set heading = title %}
+{% block body %}
+<form method="post" class="panel">
+  {{ token() }}{{ field(form.email) }}{{ field(form.password) }}
+  <button>{{ title }}</button>
+</form>
+{% if title == "Sign in" %}<p>No account? <a href="{{ url_for('pages.sign_up') }}">Create one</a></p>
+{% else %}<p>Have an account? <a href="{{ url_for('pages.sign_in') }}">Sign in</a></p>{% endif %}
+{% endblock %}

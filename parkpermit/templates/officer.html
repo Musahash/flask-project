@@ -1,0 +1,14 @@
+{% extends "layout.html" %}{% from "_parts.html" import state, token with context %}
+{% set heading = "All requests" %}
+{% block body %}
+<table>
+  <tr><th>Student</th><th>Car</th><th>Plate</th><th>Zone</th><th>Status</th><th>Decision</th></tr>
+  {% for p in permits %}
+  <tr><td>{{ p.email }}</td><td>{{ p.car }}</td><td>{{ p.plate }}</td><td>{{ p.zone }}</td><td>{{ state(p.state) }}</td>
+  <td>{% if p.state == "Pending" %}
+    <form method="post" action="{{ url_for('pages.decide', permit_id=p.id) }}">{{ token() }}
+      <button name="decision" value="Approved">Approve</button>
+      <button name="decision" value="Rejected" class="no">Reject</button></form>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

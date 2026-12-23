@@ -1,0 +1,10 @@
+{% extends "layout.html" %}{% from "_parts.html" import state, token with context %}
+{% set heading = "Permit " ~ permit.id %}
+{% block body %}
+<div class="panel">
+  <p>{{ state(permit.state) }}</p>
+  <p>{{ permit.car }}, plate {{ permit.plate }}</p>
+  <p>{{ permit.zone }} zone from {{ permit.start_date }}</p>
+  <form method="post" action="{{ url_for('pages.cancel_permit', permit_id=permit.id) }}">{{ token() }}<button class="no">Cancel permit</button></form>
+</div>
+{% endblock %}
