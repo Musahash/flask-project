@@ -1,0 +1,17 @@
+.env
+.env.*
+.git
+.github
+venv/
+.venv/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+tests/
+attack/
+*.log
